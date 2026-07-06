@@ -39,8 +39,20 @@
 - obsidian-mcp-plugin: активний, останні коміти березень 2026.
 - Потрібно перевірити сумісність з поточною версією Obsidian та тестувати в sandbox.
 
+## Оновлення 5 липня 2026: MCP-специфікація стає stateless
+
+Фінальна версія специфікації MCP виходить **28 липня 2026** (2026-07-28 Release Candidate) — найбільший перегляд протоколу з моменту запуску:
+- Протокол стає **stateless**: без `Mcp-Session-Id`, звичайний round-robin load balancer замість sticky sessions.
+- Нове розширення **MCP Apps** — sandboxed HTML UI від сервера, що рендериться у хості.
+- Редизайн **Tasks** для довготривалих операцій (`tasks/get`, `tasks/update`, `tasks/cancel`).
+- Обов'язковий **OAuth 2.1**.
+
+**Наслідок для Meweek**: перед продакшн-інтеграцією `aaronsb/obsidian-mcp-plugin` (або будь-якого власного MCP-сервера) варто перевірити сумісність із специфікацією після 28 липня — спосіб підключення (sticky session → stateless) може змінитися.
+
 ## Джерела
 
 - [aaronsb/obsidian-mcp-plugin](https://github.com/aaronsb/obsidian-mcp-plugin)
 - [Obsidian + AI: From Simple Plugin to Full Agent Integration](https://3sztof.github.io/posts/obsidian-smart-connections-mcp/)
+- [MCP 2026-07-28 Release Candidate](https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/)
 - [[AI Дайджест 2026-06-12]]
+- [[AI Дайджест 2026-07-06]]
