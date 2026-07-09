@@ -40,6 +40,10 @@ export CLAUDE_CODE_SUBAGENT_MODEL=claude-haiku-4-5-20251001
 ```
 Всі субагенти, що не перевизначають модель явно, отримають Haiku.
 
+## Зовнішнє підтвердження
+
+Simon Willison (3 липня 2026) описав ту саму практику незалежно: "For all coding tasks use your judgement to decide an appropriate lower power model and run that in a subagent" — судження, рев'ю та синтез лишаються на головній моделі, виконання делегується дешевшій. Підтверджує, що маршрутизація моделей у субагентах — це вже усталена практика поза Meweek, а не локальний експеримент.
+
 ## Обмеження
 
 - Максимум 5 рівнів вкладеності; рекомендовано 2–3 на практиці.
@@ -52,3 +56,5 @@ export CLAUDE_CODE_SUBAGENT_MODEL=claude-haiku-4-5-20251001
 - [Claude Code Nested Sub-Agents Guide](https://ofox.ai/blog/claude-code-nested-subagents-2026/)
 - [[AI Дайджест 2026-06-12]]
 - [[AI Дайджест 2026-06-14]]
+- [[AI Дайджест 2026-07-09]]
+- [Simon Willison's Weblog](https://simonwillison.net/)
