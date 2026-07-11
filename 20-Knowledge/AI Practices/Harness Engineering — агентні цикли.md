@@ -53,8 +53,23 @@ done
 
 `claude -p` (headless режим) переходить на Agent SDK Credit Pool. Обліковувати використання, щоб не перевищити ліміт кредитів ($20/міс для Pro).
 
+## Оновлення (липень 2026): нативні Routines замінюють ручний cron-harness
+
+Anthropic задокументував **Routines** — вбудовану фічу Claude Code, що формалізує саме цей ручний cron-підхід: збережена конфігурація (промпт + репозиторії + конектори) з тригером одного з трьох типів:
+
+1. **Scheduled** — розклад (hourly/daily/weekday/weekly через веб-UI; довільний cron через `/schedule update` у CLI).
+2. **API** — HTTP POST на per-routine ендпоінт з bearer-токеном.
+3. **GitHub** — подія репозиторію (PR, push, issue, release тощо); вимагає окремо встановленого Claude GitHub App (`/web-setup` дає лише clone-права, не встановлює App).
+
+Це саме той механізм, яким зараз виконується AI Дайджест Meweek — ручний приклад `while true + sleep` вище варто читати як пояснювальну модель, а не як рекомендовану реалізацію.
+
+**Обмеження research preview**: погодинні ліміти на вебхуки (per-routine і per-account) — події понад ліміт **тихо відкидаються** без сповіщення. Якщо кількість активних рутин Meweek зростає (fitness, weekly-review, git-sync, daily-digest), варто періодично звіряти, що вони не конкурують за один ліміт.
+
 ## Джерела
 
 - [Boris Cherny — Fortune, 11 червня 2026](https://fortune.com/2026/06/11/anthropic-claude-boris-cherny-doesnt-write-code-by-hand-anymore/)
 - [Loop Engineering Guide (explainx.ai)](https://explainx.ai/blog/loop-engineering-coding-agents-claude-code-guide-2026)
 - [Anthropic Engineer Loops Article](https://explainx.ai/blog/anthropic-engineer-loops-prompts-ai-coding-harness-engineering-2026)
+- [Claude Code Docs — Routines](https://code.claude.com/docs/en/routines)
+- [Introducing Routines in Claude Code](https://claude.com/blog/introducing-routines-in-claude-code)
+- [[AI Дайджест 2026-07-11]]

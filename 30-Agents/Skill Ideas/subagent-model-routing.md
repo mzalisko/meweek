@@ -34,3 +34,4 @@
 ## Джерела ідеї
 - [Claude Code Nested Sub-Agents Guide](https://ofox.ai/blog/claude-code-nested-subagents-2026/)
 - [[AI Дайджест 2026-06-14]]
+- Незалежне підтвердження принципу (липень 2026): Simon Willison — «для будь-якої задачі кодування свідомо обирай слабшу модель і запускай у субагенті», топ-модель лишається лише для судження/рев'ю/синтезу. [simonwillison.net](https://simonwillison.net/) · [[AI Дайджест 2026-07-11]]
